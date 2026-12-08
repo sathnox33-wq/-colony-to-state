@@ -1,0 +1,3 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`canonical questions > matches the answer key 1`] = `"BDACBADCBACDBACDBCADACBDCADBCADBACDBACDBCADBCADBCDACBDABCDACBADCBDACBADBACDBCADCABDABCADBCBDACBADBCA"`;
