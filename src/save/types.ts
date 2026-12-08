@@ -69,6 +69,8 @@ export interface DerivedState {
   quests: Record<string, QuestState>;
   settings: Record<string, unknown>;
   flashcards: Record<number, boolean>;
+  /** One-time rewards already paid out, by currency and reason. */
+  claims: Record<string, number>;
   rejected: Rejection[];
   opCount: number;
   /** Highest lamport clock per device: a version vector for sync. */

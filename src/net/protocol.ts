@@ -3,7 +3,7 @@ import type { Dir } from '@/rig/types';
 export interface PlayerInfo { id: string; name: string; color: string; look?: Record<string, string> }
 
 /** Sent ~10 times a second while moving. Unreliable: a lost one is replaced by the next. */
-export interface PlayerState { id: string; x: number; y: number; dir: Dir; flip: boolean; anim: string; seq: number; t: number }
+export interface PlayerState { id: string; x: number; y: number; dir: Dir; flip: boolean; anim: string; seq: number; t: number; /** Which map (town or an interior) the player is in. */ map?: string }
 
 export interface LobbyInfo { code: string; host: string; players: PlayerInfo[]; world: Record<string, WorldValue>; max: number }
 export interface WorldValue { value: unknown; by: string; rev: number }

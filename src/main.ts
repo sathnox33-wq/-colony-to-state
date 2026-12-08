@@ -9,6 +9,7 @@ import { studyView } from './views/study';
 import { rigLabView } from './views/rigLab';
 import { assetLabView } from './views/assetLab';
 import { netLabView } from './views/netLab';
+import { townView } from './views/town';
 import { designView } from './views/design';
 import { savesView } from './views/saves';
 import { moreView } from './views/more';
@@ -17,9 +18,10 @@ prefs.load();
 
 const routes: Route[] = [
   { id: 'home', label: 'Home', icon: ICON.home, mobile: true, mount: homeView },
+  { id: 'town', label: 'Port Liberty', icon: ICON.town, mobile: true, mount: townView },
   { id: 'study', label: 'Test Prep', icon: ICON.book, mobile: true, mount: studyView },
   { id: 'rig', label: 'Rig Lab', icon: ICON.person, mobile: true, mount: rigLabView },
-  { id: 'multiplayer', label: 'Multiplayer', icon: ICON.people, mobile: true, mount: netLabView },
+  { id: 'multiplayer', label: 'Multiplayer', icon: ICON.people, mount: netLabView },
   { id: 'assets', label: 'Asset Lab', icon: ICON.box, mount: assetLabView },
   { id: 'design', label: 'Design', icon: ICON.palette, mount: designView },
   { id: 'saves', label: 'Saves', icon: ICON.save, mount: savesView },

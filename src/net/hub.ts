@@ -12,9 +12,11 @@ export interface HubOptions {
   chatCooldownMs?: number;
   rng?: Rng;
   now?: () => number;
+  /** World rules: may a player stand here? Lets the server refuse walking through walls. */
+  walkable?: (map: string, x: number, y: number) => boolean;
 }
 
-interface Client { id: string; lobby?: string; lastChat: number; last?: { x: number; y: number; t: number } }
+interface Client { id: string; lobby?: string; lastChat: number; last?: { x: number; y: number; t: number; map?: string } }
 
 export type Outbox = { to: string; msg: S2C }[];
 
@@ -26,7 +28,7 @@ export type Outbox = { to: string; msg: S2C }[];
 export class Hub {
   private lobbies = new Map<string, LobbyInfo>();
   private clients = new Map<string, Client>();
-  private opt: Required<HubOptions>;
+  private opt: Required<Omit<HubOptions, 'walkable'>> & Pick<HubOptions, 'walkable'>;
 
   constructor(opt: HubOptions = {}) {
     this.opt = { maxPlayers: 4, maxSpeed: 900, chatCooldownMs: 800, rng: mulberry32(Date.now() >>> 0), now: () => Date.now(), ...opt };
@@ -76,15 +78,18 @@ export class Hub {
         if (!L) return [];
         const s = { ...msg.s, id: from };
         if (![s.x, s.y].every(Number.isFinite)) return [];
-        if (c.last) {
+        const snap = (reason: string): Outbox => [{ to: from, msg: { k: 'denied', what: 'move', reason } }, ...(c.last ? [{ to: from, msg: { k: 'state', s: { ...s, x: c.last.x, y: c.last.y, map: c.last.map } } as S2C }] : [])];
+        if (this.opt.walkable && !this.opt.walkable(s.map ?? '', s.x, s.y)) return snap('blocked');
+        // Moving between maps (through a door) is a jump, not a walk.
+        if (c.last && c.last.map === s.map) {
           const dt = Math.max(0.05, (now - c.last.t) / 1000);
           const dist = Math.hypot(s.x - c.last.x, s.y - c.last.y);
           if (dist > this.opt.maxSpeed * dt + 40) {
             // Too fast to be real: snap the player back to the last accepted spot.
-            return [{ to: from, msg: { k: 'denied', what: 'move', reason: 'moved too fast' } }, { to: from, msg: { k: 'state', s: { ...s, x: c.last.x, y: c.last.y } } }];
+            return snap('moved too fast');
           }
         }
-        c.last = { x: s.x, y: s.y, t: now };
+        c.last = { x: s.x, y: s.y, t: now, map: s.map };
         return toLobby({ k: 'state', s }, from);
       }
       case 'chat': {

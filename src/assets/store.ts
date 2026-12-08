@@ -82,6 +82,10 @@ export class AssetStore extends Emitter<{ change: string }> {
   entries() { return this.manifest.entries; }
   info(id: string) { return this.cache.get(id); }
   hasPreview(id: string) { return this.previews.has(id); }
+  /** True when real art (a preview or a shipped file) exists for this id, rather than a placeholder. */
+  hasArt(id: string) { return this.previews.has(id) || !!this.byId.get(id)?.file; }
+  /** True once real art has finished loading. */
+  artReady(id: string) { const s = this.cache.get(id)?.source; return s === 'file' || s === 'preview'; }
   previewIds() { return [...this.previews.keys()]; }
 
   /** Synchronous texture for rendering. Starts loading real art in the background. */

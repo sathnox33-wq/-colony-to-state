@@ -1,6 +1,7 @@
 import type { AssetEntry, Manifest } from './types';
 import { HUMANOID } from '@/rig/humanoid';
 import { DIRS, type Dir } from '@/rig/types';
+import { GROUND_KINDS, NPC_IDS, WORLD_ASSETS, type GroundKind } from '@/world/catalog';
 
 export const MOODS = ['neutral', 'happy', 'think', 'oops', 'cheer', 'blink', 'hurt'] as const;
 export const HAIRSTYLES = ['short', 'ponytail', 'curly'] as const;
@@ -96,17 +97,20 @@ function fxEntries(): AssetEntry[] {
 
 function worldEntries(): AssetEntry[] {
   const out: AssetEntry[] = [];
-  const ground: Record<string, string> = { grass: '#7cc47f', path: '#c9a46a', cobblestone: '#a8a29a', sand: '#ecd9a0', water: PAL.sky };
-  for (const [g, c] of Object.entries(ground)) for (const v of ['a', 'b']) out.push(E({ id: `env.portliberty.ground.${g}.${v}`, kind: 'tile', size: { w: 512, h: 512 }, anchor: { x: 0, y: 0 }, placeholder: { shape: 'rect', color: c } }));
-  const bldgs: [string, number, number, string][] = [['town_hall', 4, 4, PAL.clay], ['general_store', 3, 3, PAL.tobacco], ['smithy.t1', 3, 2, '#6b6b6b'], ['smithy.t2', 3, 3, '#6b6b6b'], ['smithy.t3', 4, 4, '#6b6b6b'], ['harbor_house', 4, 3, PAL.sky], ['home', 3, 3, PAL.wood]];
-  for (const [b, w, h, c] of bldgs) {
-    out.push({ id: `bldg.${b}`, kind: 'image', size: { w: w * 128, h: Math.round(h * 128 * 1.6) }, anchor: { x: 0.5, y: 1 }, placeholder: { shape: 'rect', color: c, label: b } });
-    out.push({ id: `bldg.${b}.roof`, kind: 'image', size: { w: w * 128, h: Math.round(h * 128 * 1.6) }, anchor: { x: 0.5, y: 1 }, placeholder: { shape: 'diamond', color: PAL.clay } });
+  const ground: Record<GroundKind, string> = {
+    grass: '#7cc47f', meadow: '#94d18a', path: '#c9a46a', cobblestone: '#a8a29a', sand: '#ecd9a0', water: PAL.sky, deep: '#3f8fc0',
+    field: '#9a7a4a', dock: '#a87a4a', bridge: '#a87a4a', stairs: '#b0a090', cliff: '#8a7a68', stones: '#8fb8c8', forest: PAL.deep,
+    hedge: '#3f7f4a', floor: '#b88a5a', wall: '#e8dcc0',
+  };
+  for (const g of GROUND_KINDS) for (const v of ['a', 'b']) out.push(E({ id: `env.portliberty.ground.${g}.${v}`, kind: 'tile', size: { w: 512, h: 512 }, anchor: { x: 0, y: 0 }, placeholder: { shape: 'rect', color: ground[g] } }));
+  for (const a of WORLD_ASSETS) {
+    const shape = a.id.startsWith('prop.tree') ? 'diamond' : a.id.startsWith('bldg.') ? 'rect' : 'round';
+    out.push({ id: a.id, kind: 'image', size: { w: a.w, h: a.h }, anchor: { x: a.ax ?? 0.5, y: a.ay ?? 1 }, placeholder: { shape, color: a.color, label: a.label ?? a.id.split('.').slice(1).join(' ') } });
   }
-  const props: [string, number, number, string][] = [['fountain', 384, 320, PAL.stone], ['market_stall', 256, 256, PAL.tobacco], ['barrel', 128, 160, PAL.wood], ['crate', 128, 128, PAL.wood], ['lamp_post', 96, 320, PAL.ink], ['notice_board', 192, 224, PAL.wood], ['bench', 192, 128, PAL.wood], ['fence.post', 64, 128, PAL.wood], ['fence.segment', 128, 128, PAL.wood], ['tree.pine.small', 128, 256, PAL.pine], ['tree.pine.medium', 192, 384, PAL.pine], ['tree.pine.full', 256, 512, PAL.deep], ['flowers', 128, 96, '#e86b8f']];
-  for (const [p, w, h, c] of props) out.push({ id: `prop.${p}`, kind: 'image', size: { w, h }, anchor: { x: 0.5, y: 1 }, placeholder: { shape: p.startsWith('tree') ? 'diamond' : 'rect', color: c, label: p } });
-  for (const who of ['hattie', 'harbormaster', 'townsperson']) for (const m of ['neutral', 'happy', 'think'])
-    out.push({ id: `portrait.${who}.${m}`, kind: 'image', size: { w: 768, h: 768 }, anchor: { x: 0.5, y: 1 }, placeholder: { shape: 'ellipse', color: who === 'hattie' ? '#ef93a8' : who === 'harbormaster' ? PAL.sky : PAL.tobacco, label: `${who} ${m}` } });
+  for (const a of WORLD_ASSETS) if (a.id.startsWith('bldg.')) out.push({ id: `${a.id}.roof`, kind: 'image', size: { w: a.w, h: a.h }, anchor: { x: a.ax ?? 0.5, y: a.ay ?? 1 }, placeholder: { shape: 'diamond', color: PAL.clay } });
+  const pc: Record<string, string> = { hattie: '#ef93a8', quill: PAL.sky, odell: PAL.wood, penn: '#7a5fb0', nell: PAL.gold, amos: PAL.clay, tobias: '#6E7FA8', mae: '#4FB548', townsperson: PAL.tobacco };
+  for (const who of NPC_IDS) for (const m of ['neutral', 'happy', 'think'])
+    out.push({ id: `portrait.${who}.${m}`, kind: 'image', size: { w: 768, h: 768 }, anchor: { x: 0.5, y: 1 }, placeholder: { shape: 'ellipse', color: pc[who] ?? PAL.tobacco, label: `${who} ${m}` } });
   return out;
 }
 

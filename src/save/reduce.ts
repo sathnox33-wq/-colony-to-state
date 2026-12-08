@@ -9,7 +9,7 @@ export function compareOps(a: Op, b: Op): number {
 export function emptyState(): DerivedState {
   return {
     facts: {}, wallet: { xp: 0, shillings: 0, quills: 0 }, items: {}, equipped: {}, quests: {},
-    settings: {}, flashcards: {}, rejected: [], opCount: 0, heads: {},
+    settings: {}, flashcards: {}, claims: {}, rejected: [], opCount: 0, heads: {},
   };
 }
 
@@ -43,6 +43,13 @@ export function apply(s: DerivedState, op: Op, rules: SaveRules = defaultRules):
       return null;
     }
     case 'currency': {
+      // One-time rewards (a chest, a lost page) carry a "once:" reason. If two devices both
+      // claimed it while apart, only the first claim in the merged order pays out.
+      if (op.reason.startsWith('once:')) {
+        const key = `${op.cur}:${op.reason}`;
+        if (s.claims[key]) return 'reward already claimed';
+        s.claims[key] = op.lc;
+      }
       const next = s.wallet[op.cur] + op.delta;
       if (next < 0) return `not enough ${op.cur}`;
       if (op.cur === 'xp' && op.delta < 0) return 'xp cannot be spent';
