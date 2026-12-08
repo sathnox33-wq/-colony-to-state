@@ -28,7 +28,7 @@ export interface RigPart {
   role?: 'head' | 'limb' | 'body' | 'face' | 'hair';
   /** Grey art tinted by the game (skin, hair). */
   tint?: 'skin' | 'hair' | 'eyes';
-  placeholder: { shape: 'rect' | 'round' | 'ellipse' | 'capsule' | 'diamond'; color: string };
+  placeholder: { shape: 'rect' | 'round' | 'ellipse' | 'capsule' | 'diamond' | 'eyes' | 'mouth' | 'tricorn'; color: string };
 }
 
 export interface AttachmentPoint {

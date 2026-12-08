@@ -22,8 +22,8 @@ export const HUMANOID: RigDef = {
     { id: 'hand_r', parent: 'arm_r', asset: 'char.body.hand_r', size: { w: 48, h: 48 }, pivot: { x: 0.5, y: 0.4 }, joint: { x: 0, y: 70 }, z: { front: 7, back: 2.5, side: 9.5 }, tint: 'skin', placeholder: { shape: 'ellipse', color: '#f2c9a0' } },
     { id: 'head', parent: 'torso', asset: 'char.body.head', size: { w: 192, h: 192 }, pivot: { x: 0.5, y: 0.9 }, joint: { x: 0, y: -100 }, z: { front: 10, back: 10, side: 10 }, role: 'head', tint: 'skin', placeholder: { shape: 'ellipse', color: '#f2c9a0' } },
     { id: 'hair_back', parent: 'head', asset: 'char.hair.short.back', size: { w: 224, h: 224 }, pivot: { x: 0.5, y: 0.9 }, joint: { x: 0, y: 0 }, z: { front: 4, back: 12, side: 8 }, role: 'hair', tint: 'hair', placeholder: { shape: 'ellipse', color: '#6b3f1e' } },
-    { id: 'eyes', parent: 'head', asset: 'char.face.eyes', size: { w: 96, h: 48 }, pivot: { x: 0.5, y: 0.5 }, joint: { x: 0, y: -66 }, jointByDir: { side: { x: 28, y: -66 } }, z: { front: 11, side: 11 }, role: 'face', tint: 'eyes', placeholder: { shape: 'capsule', color: '#2b2233' } },
-    { id: 'mouth', parent: 'head', asset: 'char.face.mouth', size: { w: 64, h: 32 }, pivot: { x: 0.5, y: 0.5 }, joint: { x: 0, y: -36 }, jointByDir: { side: { x: 34, y: -36 } }, z: { front: 11, side: 11 }, role: 'face', placeholder: { shape: 'capsule', color: '#c8323a' } },
+    { id: 'eyes', parent: 'head', asset: 'char.face.eyes', size: { w: 96, h: 48 }, pivot: { x: 0.5, y: 0.5 }, joint: { x: 0, y: -66 }, jointByDir: { side: { x: 28, y: -66 } }, z: { front: 11, side: 11 }, role: 'face', placeholder: { shape: 'eyes', color: '#2b2233' } },
+    { id: 'mouth', parent: 'head', asset: 'char.face.mouth', size: { w: 64, h: 32 }, pivot: { x: 0.5, y: 0.5 }, joint: { x: 0, y: -36 }, jointByDir: { side: { x: 34, y: -36 } }, z: { front: 11, side: 11 }, role: 'face', placeholder: { shape: 'mouth', color: '#8a1f25' } },
     { id: 'hair_front', parent: 'head', asset: 'char.hair.short.front', size: { w: 224, h: 224 }, pivot: { x: 0.5, y: 0.9 }, joint: { x: 0, y: 0 }, z: { front: 12, back: 13, side: 12 }, role: 'hair', tint: 'hair', placeholder: { shape: 'diamond', color: '#8a5430' } },
   ],
   attachments: [
@@ -37,8 +37,8 @@ export const HUMANOID: RigDef = {
     { slot: 'body', overlays: ['torso', 'arm_l', 'arm_r'], size: { w: 0, h: 0 }, pivot: { x: 0, y: 0 } },
     { slot: 'hands', overlays: ['hand_l', 'hand_r'], size: { w: 0, h: 0 }, pivot: { x: 0, y: 0 } },
     { slot: 'feet', overlays: ['foot_l', 'foot_r'], size: { w: 0, h: 0 }, pivot: { x: 0, y: 0 } },
-    { slot: 'main', attach: 'main_hand', size: { w: 96, h: 256 }, pivot: { x: 0.5, y: 0.8 } },
-    { slot: 'off', attach: 'off_hand', size: { w: 128, h: 160 }, pivot: { x: 0.5, y: 0.3 } },
+    { slot: 'main', attach: 'main_hand', size: { w: 48, h: 224 }, pivot: { x: 0.5, y: 0.82 } },
+    { slot: 'off', attach: 'off_hand', size: { w: 96, h: 128 }, pivot: { x: 0.5, y: 0.2 } },
     { slot: 'back', attach: 'back', directional: true, size: { w: 160, h: 192 }, pivot: { x: 0.5, y: 0.5 } },
   ],
 };

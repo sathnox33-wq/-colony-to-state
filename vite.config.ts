@@ -6,6 +6,7 @@ export default defineConfig({
   build: {
     target: 'es2022',
     assetsInlineLimit: 0,
+    assetsDir: 'app', // keeps assets/ free for game art and its manifest
     chunkSizeWarningLimit: 900,
     rollupOptions: { output: { manualChunks: { pixi: ['pixi.js'] } } },
   },

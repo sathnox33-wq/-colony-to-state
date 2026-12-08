@@ -1,0 +1,32 @@
+/* Sunpine design tokens. Every colour, size and motion value used by the UI lives here,
+   so a reskin (or the final art pass in Stage 10) changes one file. */
+:root {
+  color-scheme: light;
+  /* Carolina Pine palette */
+  --pine: #2f6b4f; --pine-deep: #1e4636; --pine-light: #4fb548; --leaf: #8ee07a;
+  --tobacco: #d9782d; --tobacco-deep: #a8521a;
+  --gold: #f2c14e; --gold-light: #ffe08a; --gold-deep: #e39a1e; --gold-edge: #7a4a10;
+  --sky: #6ec1e4; --sky-light: #bfe7f6; --sky-deep: #2f8fb8;
+  --cream: #fff4dc; --parchment: #f2ddb0; --wood: #6b3f1e; --wood-deep: #4a2a12; --wood-dark: #2a1608;
+  --ink: #2b2233; --ink-soft: #5a4636; --muted: #7a5a3a;
+  --clay: #c8323a; --clay-deep: #8a1f25; --violet: #7a3fb0;
+  /* Rarity */
+  --r-common: #8a8f99; --r-uncommon: #4fb548; --r-rare: #2f7bf0; --r-epic: #9b4dea; --r-legendary: #f0a215; --r-mastery: #c8323a;
+  /* Type */
+  --font-display: 'Lilita One', 'Nunito', system-ui, sans-serif;
+  --font-body: 'Nunito', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --fs-xs: 13px; --fs-sm: 14px; --fs-md: 16px; --fs-lg: 20px; --fs-xl: clamp(24px, 3.2vw, 30px); --fs-2xl: clamp(30px, 5vw, 46px);
+  /* Space, radius, depth */
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px; --s7: 48px;
+  --r-sm: 10px; --r-md: 14px; --r-lg: 18px; --r-xl: 24px; --r-pill: 999px;
+  --lift: 0 5px 0; --shadow-soft: 0 10px 24px rgba(42, 22, 8, 0.22);
+  --tap: 44px;
+  /* Motion (overridden to near-zero by reduced motion) */
+  --t-fast: 120ms; --t-med: 220ms; --t-slow: 420ms;
+  --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1); --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  /* Safe areas for phones with notches */
+  --safe-top: env(safe-area-inset-top, 0px); --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px); --safe-right: env(safe-area-inset-right, 0px);
+}
+:root[data-motion='reduced'] { --t-fast: 1ms; --t-med: 1ms; --t-slow: 1ms; }
+@media (prefers-reduced-motion: reduce) { :root:not([data-motion='full']) { --t-fast: 1ms; --t-med: 1ms; --t-slow: 1ms; } }

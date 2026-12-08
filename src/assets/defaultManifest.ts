@@ -23,7 +23,7 @@ function bodyEntries(): AssetEntry[] {
   }
   for (const feat of ['eyes', 'mouth'] as const) {
     const part = HUMANOID.parts.find((p) => p.id === feat)!;
-    for (const m of MOODS) for (const d of ['front', 'side'] as const) out.push({ id: `char.face.${feat}.${m}.${d}`, kind: 'image', size: part.size, anchor: part.pivot, tintable: feat === 'eyes', placeholder: { shape: part.placeholder.shape, color: part.placeholder.color, label: m } });
+    for (const m of MOODS) for (const d of ['front', 'side'] as const) out.push({ id: `char.face.${feat}.${m}.${d}`, kind: 'image', size: part.size, anchor: part.pivot, placeholder: { shape: feat, color: part.placeholder.color, label: m } });
   }
   return out;
 }
@@ -52,7 +52,7 @@ function gearEntries(): AssetEntry[] {
         for (const d of DIRS) if (part.z[d] !== undefined) out.push({ id: `${g.def}.${partId}.${d}`, kind: 'image', size: part.size, anchor: part.pivot, placeholder: { shape: part.placeholder.shape, color: g.color } });
       }
     } else if (slot.directional) {
-      for (const d of DIRS) out.push({ id: `${g.def}.${d}`, kind: 'image', size: slot.size, anchor: slot.pivot, placeholder: { shape: g.slot === 'hat' ? 'diamond' : 'rect', color: g.color } });
+      for (const d of DIRS) out.push({ id: `${g.def}.${d}`, kind: 'image', size: slot.size, anchor: slot.pivot, placeholder: { shape: g.slot === 'hat' ? 'tricorn' : 'round', color: g.color } });
     } else {
       out.push({ id: g.def, kind: 'image', size: slot.size, anchor: slot.pivot, placeholder: { shape: g.slot === 'main' ? 'capsule' : 'rect', color: g.color } });
     }

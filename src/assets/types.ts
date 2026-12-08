@@ -7,7 +7,7 @@ export const CATEGORIES = ['char', 'equip', 'npc', 'boss', 'env', 'bldg', 'int',
 export type Category = (typeof CATEGORIES)[number];
 
 export type AssetKind = 'image' | 'sheet' | 'nineslice' | 'tile';
-export type PlaceholderShape = 'rect' | 'round' | 'ellipse' | 'capsule' | 'diamond';
+export type PlaceholderShape = 'rect' | 'round' | 'ellipse' | 'capsule' | 'diamond' | 'eyes' | 'mouth' | 'tricorn';
 
 export interface AssetEntry {
   id: string;
